@@ -1,0 +1,26 @@
+{
+  "name": "veto-md1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "firebase emulators:exec --project demo-veto --only auth,firestore \"npm run app\"",
+    "app": "concurrently -k \"node --env-file-if-exists=.env server.js\" \"vite\"",
+    "test": "node --test domain.test.js",
+    "test:integration": "node --test integration.test.js",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "firebase": "^11.0.0",
+    "firebase-admin": "^13.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "firebase-tools": "^14.0.0",
+    "vite": "^6.1.0"
+  }
+}
